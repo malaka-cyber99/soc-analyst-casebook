@@ -1,0 +1,9 @@
+# Evidence files stay local — never pushed
+*.pcap
+*.pcapng
+*.zip
+*.exe
+*.dll
+*.bin
+samples/
+evidence/
