@@ -152,4 +152,7 @@ Append here as each case teaches a new one — filter, what it answered, which c
 
 | Filter | What it answered | Case |
 | --- | --- | --- |
-| | | |
+| `ip.addr == <C2 ip>` | Find the internal host talking to a known-bad address | 01 |
+| `dhcp` | Client host name from Option 12 in the DHCP Request | 01 |
+| `kerberos.CNameString` | User account that authenticated to the domain | 01 |
+| `frame contains "<string>"` | Search every packet in the capture for a string | 01 |
