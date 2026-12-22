@@ -11,8 +11,6 @@ Ongoing — new cases added weekly.
 | # | Case | Evidence source | ATT&CK techniques | Verdict |
 | --- | --- | --- | --- | --- |
 | 01 | NetSupport Manager RAT beaconing | pcap | T1219, T1071.001, T1571, T1001 | True positive |
-| 02 | | pcap | | |
-| 03 | | pcap | | |
 
 ## Repository layout
 
@@ -24,14 +22,6 @@ Ongoing — new cases added weekly.
 | `lab/` | How the lab is built: hosts, telemetry configuration, reproduction steps |
 | `attack-coverage/` | ATT&CK Navigator layer and the running list of detection gaps |
 | `screenshots/` | Evidence images referenced by the cases |
-
-## Lab
-
-<!-- Filled in on day 2: hosts, SIEM, telemetry sources, how to rebuild it -->
-
-## Detection coverage
-
-<!-- Filled in on day 5: Navigator layer screenshot, techniques covered, tactics covered -->
 
 ## Method
 
