@@ -11,7 +11,7 @@ Ongoing — new cases added weekly.
 | # | Case | Evidence source | ATT&CK techniques | Verdict |
 | --- | --- | --- | --- | --- |
 | 01 | NetSupport Manager RAT beaconing | pcap | T1219, T1071.001, T1571, T1001 | True positive |
-
+| 02 | EXE delivered by curl over cleartext HTTP | pcap | T1105, T1071.001, T1571, T1059 | True positive |
 ## Repository layout
 
 | Path | Contents |
