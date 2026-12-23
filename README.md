@@ -12,6 +12,10 @@ Ongoing — new cases added weekly.
 | --- | --- | --- | --- | --- |
 | 01 | NetSupport Manager RAT beaconing | pcap | T1219, T1071.001, T1571, T1001 | True positive |
 | 02 | EXE delivered by curl over cleartext HTTP | pcap | T1105, T1071.001, T1571, T1059 | True positive |
+<<<<<<< HEAD
+=======
+
+>>>>>>> 1e2d1c1 (Case 02: EXE retrieved by curl from 107.175.82[.]242:9000)
 ## Repository layout
 
 | Path | Contents |
