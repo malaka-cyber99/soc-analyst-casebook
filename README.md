@@ -12,6 +12,7 @@ Ongoing — new cases added weekly.
 | --- | --- | --- | --- | --- |
 | 01 | NetSupport Manager RAT beaconing | pcap | T1219, T1071.001, T1571, T1001 | True positive |
 | 02 | EXE delivered by curl over cleartext HTTP | pcap | T1105, T1071.001, T1571, T1059 | True positive |
+| 03 | XLoader exfiltration over cleartext HTTP | pcap | T1071.001, T1041, T1132.001, T1001.003 | True positive |
 <<<<<<< HEAD
 =======
 
