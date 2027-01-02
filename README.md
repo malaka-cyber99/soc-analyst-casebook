@@ -14,7 +14,7 @@ recorded in `sigma-rules/tests/`.
 | 03 | XLoader exfiltration over cleartext HTTP | pcap | T1071.001, T1041, T1132.001, T1001.003 | True positive |
 | 04 | [KongTuke ClickFix → Node.js RAT](cases/case-04-kongtuke-clickfix.md) | pcap | T1189, T1204.004, T1127, T1008 | True positive |
 | 05 | [NetSupport RAT, second victim](cases/case-05-netsupport-lucky-turkey.md) | pcap | T1219, T1071.001, T1571, T1105, T1001 | True positive | 
-
+| 06 | [Lumma Stealer — browser fingerprinting](cases/case-06-lumma-stealer.md) | pcap | T1082, T1119, T1041, T1071.001, T1070 | True positive |
 ## Repository layout
 
 | Path | Contents |
