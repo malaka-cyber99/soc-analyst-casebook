@@ -13,7 +13,7 @@ recorded in `sigma-rules/tests/`.
 | 02 | EXE delivered by curl over cleartext HTTP | pcap | T1105, T1071.001, T1571, T1059 | True positive |
 | 03 | XLoader exfiltration over cleartext HTTP | pcap | T1071.001, T1041, T1132.001, T1001.003 | True positive |
 | 04 | [KongTuke ClickFix → Node.js RAT](cases/case-04-kongtuke-clickfix.md) | pcap | T1189, T1204.004, T1127, T1008 | True positive |
- 
+| 05 | [NetSupport RAT, second victim](cases/case-05-netsupport-lucky-turkey.md) | pcap | T1219, T1071.001, T1571, T1105, T1001 | True positive | 
 
 ## Repository layout
 
