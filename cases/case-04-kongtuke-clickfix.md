@@ -369,7 +369,7 @@ attachment sandboxing all see nothing worth blocking.
 | Item | Value |
 |---|---|
 | Capture file | `2026-09-11-traffic-analysis-exercise.pcap` |
-| SHA-256 | *(run `sha256sum 2026-09-11-traffic-analysis-exercise.pcap` and paste)* |
+| SHA-256 | `21bb800849459709a7ceb5513573b2b20f090ffccd00eb89b9886feedd47a2df` |
 | Size | 58,303,914 bytes |
 | Packets | 73,779 |
 | Stored at | `~/evidence/case-04/` (outside the repository) |
