@@ -13,12 +13,9 @@ Ongoing — new cases added weekly.
 | 01 | NetSupport Manager RAT beaconing | pcap | T1219, T1071.001, T1571, T1001 | True positive |
 | 02 | EXE delivered by curl over cleartext HTTP | pcap | T1105, T1071.001, T1571, T1059 | True positive |
 | 03 | XLoader exfiltration over cleartext HTTP | pcap | T1071.001, T1041, T1132.001, T1001.003 | True positive |
-| 03 | XLoader exfiltration over cleartext HTTP | pcap | T1071.001, T1041, T1132.001, T1001.003 | True positive |
-| 04 | [KongTuke ClickFix → Node.js RAT](cases/case-04-kongtuke-clickfix.md) | 2026-09-11 | T1189, T1204.004, T1127, T1008 | Drive-by → fake CAPTCHA → signed Node.js runtime → three 48s C2 beacons |
-<<<<<<< HEAD
-=======
+| 04 | [KongTuke ClickFix → Node.js RAT](cases/case-04-kongtuke-clickfix.md) | pcap | T1189, T1204.004, T1127, T1008 | True positive |
+ 
 
->>>>>>> 1e2d1c1 (Case 02: EXE retrieved by curl from 107.175.82[.]242:9000)
 ## Repository layout
 
 | Path | Contents |
