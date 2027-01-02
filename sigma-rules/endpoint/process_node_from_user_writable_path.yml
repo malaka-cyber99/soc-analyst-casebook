@@ -1,0 +1,39 @@
+title: Node.js Runtime Running From a User-Writable Directory
+id: aa987430-63d4-4924-be89-518b6c7c9ba3
+status: experimental
+description: |
+    Detects node.exe executing from AppData, Temp or another user-writable location.
+    A legitimate Node.js install lives under Program Files or a developer-managed
+    path. Malware bundles or downloads its own copy into the user profile so that no
+    administrator rights are needed.
+references:
+    - https://attack.mitre.org/techniques/T1127/
+author: Malaka
+date: 2027-01-02
+tags:
+    - attack.defense-evasion
+    - attack.t1127
+    - attack.execution
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        Image|endswith: '\node.exe'
+        Image|contains:
+            - '\AppData\Local\'
+            - '\AppData\Roaming\'
+            - '\Users\Public\'
+            - '\Windows\Temp\'
+            - '\ProgramData\'
+    filter_known_good:
+        Image|contains:
+            - '\AppData\Local\Programs\Microsoft VS Code\'
+            - '\AppData\Roaming\nvm\'
+            - '\AppData\Local\nvs\'
+    condition: selection and not filter_known_good
+falsepositives:
+    - Electron applications (VS Code, Slack, Discord) ship their own Node runtime
+      under AppData. Extend filter_known_good to match the estate's approved list.
+    - nvm and nvs version managers install runtimes under the user profile by design.
+level: medium

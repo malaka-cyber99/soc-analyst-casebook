@@ -1,0 +1,71 @@
+title: External Domain Resolution Failure
+id: c88b81b7-d988-4b1f-a331-d34809c18efc
+name: external_nxdomain_response
+status: experimental
+description: |
+    Base rule. Matches a single NXDOMAIN response for an external domain. On its own
+    this is routine and is not intended to alert; it feeds the correlation rule below.
+references:
+    - https://attack.mitre.org/techniques/T1008/
+author: Malaka
+date: 2027-01-02
+tags:
+    - attack.command-and-control
+    - attack.t1008
+logsource:
+    product: zeek
+    service: dns
+detection:
+    selection:
+        rcode_name: 'NXDOMAIN'
+    filter_internal:
+        query|endswith:
+            - '.local'
+            - '.arpa'
+            - '.localdomain'
+            - '.overhands.org'
+    filter_wpad:
+        query|startswith: 'wpad.'
+    condition: selection and not 1 of filter_*
+falsepositives:
+    - Routine typos and stale DNS suffixes. Expected to be noisy; do not alert on
+      this rule directly.
+level: informational
+---
+title: Repeated Resolution Failures From a Single Host
+id: bc207da4-8b87-4978-8b62-6e98fb2e44d6
+status: experimental
+description: |
+    Detects a host failing to resolve external domains repeatedly in a short window.
+    A normal application gives up after a failed lookup. Malware works through a
+    hardcoded or generated list of candidate C2 domains, retrying on a timer, which
+    produces a burst of NXDOMAIN responses from one source address.
+
+    In case 04 the infected host queried opsbox8097.com, hostjob3862.net and
+    globalcert8618.net continuously for the full capture, every one returning
+    "No such name". This was the clearest single indicator in the entire capture and
+    needs nothing but DNS logs to see.
+references:
+    - https://attack.mitre.org/techniques/T1008/
+    - https://attack.mitre.org/techniques/T1568/002/
+author: Malaka
+date: 2027-01-02
+tags:
+    - attack.command-and-control
+    - attack.t1008
+    - attack.t1568.002
+correlation:
+    type: event_count
+    rules:
+        - external_nxdomain_response
+    group-by:
+        - src_ip
+    timespan: 15m
+    condition:
+        gte: 10
+falsepositives:
+    - A misconfigured application polling a decommissioned endpoint. Identify the
+      process on the host; a single repeated domain is a config problem, several
+      unrelated domains is not.
+    - Security scanners and DNS research tools.
+level: high

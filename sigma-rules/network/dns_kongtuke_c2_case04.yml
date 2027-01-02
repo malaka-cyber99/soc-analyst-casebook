@@ -1,0 +1,45 @@
+title: Resolution of KongTuke ClickFix C2 Infrastructure (case 04)
+id: 28884b86-898e-4151-a9ed-d6a9e10cc0aa
+status: stable
+description: |
+    Indicator rule for the specific domains observed in case 04. Atomic IOC coverage:
+    precise, zero false positives, and worthless the moment the operator rotates
+    infrastructure. Kept because retrospective hunting across historical DNS logs is
+    cheap and occasionally finds an earlier victim.
+
+    The behavioural rules in this directory are the durable detections; this one is
+    the disposable companion to them.
+references:
+    - https://www.malware-traffic-analysis.net/2026/09/11/index.html
+author: Malaka
+date: 2027-01-02
+tags:
+    - attack.command-and-control
+    - attack.t1071.001
+    - attack.initial-access
+    - attack.t1189
+logsource:
+    category: dns_query
+    product: windows
+detection:
+    selection_loader:
+        QueryName|endswith: 'aatthews.cfd'
+    selection_c2_active:
+        QueryName|endswith:
+            - 'winrun2915.com'
+            - 'logincrypt8338.com'
+            - 'opscast3707.net'
+            - 'xos-aploq.com'
+            - 'bert-hits.com'
+            - 'comonto-rsr.com'
+            - 'fif-lost.com'
+            - 'mom-nower.com'
+    selection_c2_dead:
+        QueryName|endswith:
+            - 'opsbox8097.com'
+            - 'hostjob3862.net'
+            - 'globalcert8618.net'
+    condition: 1 of selection_*
+falsepositives:
+    - None expected.
+level: critical

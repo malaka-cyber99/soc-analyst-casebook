@@ -1,0 +1,43 @@
+title: DNS Query to a Low-Reputation Top-Level Domain
+id: 843dd33b-90de-468e-853e-59268c26d54a
+status: experimental
+description: |
+    Detects resolution of domains on TLDs that are cheap to register, weakly policed
+    and heavily over-represented in malware infrastructure relative to their share of
+    legitimate corporate use.
+
+    In case 04 the ClickFix lure was served from aatthews.cfd, loaded 0.4 seconds
+    after the user reached a compromised legitimate site. This rule would have fired
+    in the first second of the intrusion.
+
+    This is a hunting and enrichment rule, not a blocking one. Pair it with domain-age
+    enrichment: a low-reputation TLD registered in the last 30 days is a strong signal,
+    either alone is weak.
+references:
+    - https://attack.mitre.org/techniques/T1189/
+author: Malaka
+date: 2027-01-02
+tags:
+    - attack.initial-access
+    - attack.t1189
+logsource:
+    category: dns_query
+    product: windows
+detection:
+    selection:
+        QueryName|endswith:
+            - '.cfd'
+            - '.sbs'
+            - '.cyou'
+            - '.icu'
+            - '.top'
+            - '.rest'
+            - '.click'
+            - '.lol'
+            - '.bond'
+            - '.cc'
+    condition: selection
+falsepositives:
+    - Legitimate businesses do use these TLDs, just rarely. Expect noise and treat
+      hits as leads for triage rather than as alerts.
+level: low

@@ -2,9 +2,8 @@
 
 Documented intrusion investigations worked end to end on network, endpoint and email evidence,
 each written up as a case an analyst could hand to an incident responder. Detection gaps found
-during a case are closed with a Sigma rule, tested against the telemetry that exposed the gap.
-
-Ongoing — new cases added weekly.
+during a case are closed with a Sigma rule in `sigma-rules/`; each rule's validation status is
+recorded in `sigma-rules/tests/`.
 
 ## Case index
 

@@ -1,0 +1,49 @@
+title: Suspicious Command Written to Run Dialog MRU
+id: 5b00a556-ab6a-4ff1-9907-5bb6f6d91185
+status: experimental
+description: |
+    Detects a scripting interpreter or download utility recorded in the Run dialog
+    history. ClickFix social engineering instructs the user to press Windows+R and
+    paste an attacker-supplied command; Windows writes whatever was typed into the
+    RunMRU registry key, which leaves a durable record of the user's own execution
+    step. This is the single most direct evidence of a ClickFix infection.
+references:
+    - https://attack.mitre.org/techniques/T1204/004/
+    - https://www.malware-traffic-analysis.net/2026/09/11/index.html
+author: Malaka
+date: 2027-01-02
+tags:
+    - attack.execution
+    - attack.t1204.004
+    - attack.t1059.001
+logsource:
+    category: registry_set
+    product: windows
+detection:
+    selection_key:
+        TargetObject|contains: '\Explorer\RunMRU\'
+    selection_value:
+        Details|contains:
+            - 'powershell'
+            - 'pwsh'
+            - 'mshta'
+            - 'curl '
+            - 'certutil'
+            - 'bitsadmin'
+            - 'conhost'
+            - 'wscript'
+            - 'cscript'
+            - 'Invoke-WebRequest'
+            - 'Invoke-Expression'
+            - 'FromBase64String'
+            - 'DownloadString'
+            - 'iwr '
+            - 'iex '
+            - '-enc'
+            - '-w hidden'
+    condition: selection_key and selection_value
+falsepositives:
+    - Administrators and developers who legitimately launch PowerShell from the Run
+      dialog. Baseline per host group; on a standard user workstation this should
+      be close to zero.
+level: high

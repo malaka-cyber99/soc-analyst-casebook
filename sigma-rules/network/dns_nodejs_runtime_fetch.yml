@@ -1,0 +1,36 @@
+title: Node.js Runtime or npm Registry Resolved by a Non-Developer Host
+id: 54362885-1746-4c0c-9af1-1475b0df2c5f
+status: experimental
+description: |
+    Detects a host resolving nodejs.org or registry.npmjs.org. Both are entirely
+    legitimate, which is the point: attackers download the signed Node.js runtime
+    from the official source so that no malicious binary ever touches disk.
+
+    The signal is contextual, not reputational. A developer workstation doing this is
+    normal; a finance or reception machine doing it is not. Deploy scoped to hosts
+    outside the developer asset group.
+references:
+    - https://securityonline.info/nodejs-malware-attacks/
+    - https://attack.mitre.org/techniques/T1105/
+author: Malaka
+date: 2027-01-02
+tags:
+    - attack.command-and-control
+    - attack.t1105
+    - attack.defense-evasion
+    - attack.t1127
+logsource:
+    category: dns_query
+    product: windows
+detection:
+    selection:
+        QueryName|endswith:
+            - 'nodejs.org'
+            - 'registry.npmjs.org'
+            - 'nodejs.org.cdn.cloudflare.net'
+    condition: selection
+falsepositives:
+    - Any host that legitimately develops or runs Node.js software. This rule is
+      only meaningful once the developer asset group is excluded at deployment.
+    - Electron applications checking for updates.
+level: medium

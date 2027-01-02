@@ -1,0 +1,30 @@
+title: Node.js Launched Through conhost.exe in Headless Mode
+id: 01813e4a-fd39-4337-970c-4228d17422fa
+status: experimental
+description: |
+    Detects the launch pattern used by Node.js-based RATs delivered through ClickFix.
+    conhost.exe --headless starts the Node.js runtime with no visible window, so the
+    victim sees nothing. node.exe is a legitimate, signed developer tool, which is
+    precisely why it is chosen: allow-listing and signature checks both pass.
+references:
+    - https://attack.mitre.org/techniques/T1127/
+    - https://www.netskope.com/blog/from-clickfix-to-maas-exposing-a-modular-windows-rat-and-its-admin-panel
+author: Malaka
+date: 2027-01-02
+tags:
+    - attack.defense-evasion
+    - attack.t1127
+    - attack.execution
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        Image|endswith: '\conhost.exe'
+        CommandLine|contains|all:
+            - '--headless'
+            - 'node.exe'
+    condition: selection
+falsepositives:
+    - No legitimate use of this exact combination is known. Investigate every hit.
+level: critical
